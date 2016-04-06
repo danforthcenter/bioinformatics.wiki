@@ -118,4 +118,31 @@ To submit your job to the queue:
 
 `condor_submit jobfile`
 
+If you need to submit a job that uses multiple CPUs or other significant resources, add these requests to the job description file. In the example below, the job file requests 30 CPUs and 1 gigabyte of memory and disk space.
+
+```
+####################
+#
+# Example Vanilla Universe Job
+# Multi-CPU HTCondor submit description file
+#
+####################
+
+universe         = vanilla
+getenv           = true
+executable       = /shares/bioinfo/bin/bowtie2
+arguments        = -f --no-unal --threads 30 -x reference.fasta -U reads.fasta -S alignment.sam
+log              = bowtie2.alignment.log
+output           = bowtie2.alignment.out
+error            = bowtie2.alignment.error
+request_cpus     = 30
+request_memory   = 1G
+request_disk     = 1G
+
+##  Do not edit  ##
+accounting_group = $ENV(CONDOR_GROUP)
+###################
+
+queue
+```
 
