@@ -51,3 +51,17 @@ slot1@thanatos.ddp LINUX      X86_64 Unclaimed Idle      2.000 499558  6+20:46:2
 
                Total       17     0      12         5       0          0
 ```
+
+# Status of the HTCondor queue
+
+`condor_q`
+
+In the example below one job is in the queue and is running. The ST column lists the state of each job: I = Idle, R = Running, X = Removed, > = Transferring input files, < = Transferring output files.
+
+```
+-- Schedd: apollo.ddpsc.org : <10.5.1.11:15151?...
+ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
+30.0   nfahlgren       3/3  22:43   0+00:00:02 R  0   3.2  samtools view -b -
+
+1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
+```
