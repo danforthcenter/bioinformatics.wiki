@@ -1,1 +1,0 @@
-![DDPSC Logo](http://www.danforthcenter.org/images/default-source/news-and-media/logos/danforthhorizontal_4c_7708.jpg?sfvrsn=2)
