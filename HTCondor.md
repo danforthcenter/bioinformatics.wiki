@@ -176,7 +176,7 @@ To view a history of jobs you have submitted use `condor_history <username>`.
 
 ### Other job description file configuration options
 
-* notification = <Always | Complete | Error | Never>
+* notification = "<Always | Complete | Error | Never>"
   * Default = Never
 * notify_user =  <email-address>
   * Default = <username>@danforthcenter.org
