@@ -118,7 +118,7 @@ To submit your job to the queue:
 
 `condor_submit jobfile`
 
-If you need to submit a job that uses multiple CPUs or other significant resources, add these requests to the job description file. In the example below, the job file requests 30 CPUs and 1 gigabyte of memory and disk space.
+If you need to submit a job that uses multiple CPUs or other significant resources, add these requests to the job description file. In the example below, the job file requests 30 CPUs in addition to the default memory and disk request sizes.
 
 ```
 ####################
@@ -136,13 +136,39 @@ log              = bowtie2.alignment.log
 output           = bowtie2.alignment.out
 error            = bowtie2.alignment.error
 request_cpus     = 30
-request_memory   = 1G
-request_disk     = 1G
 
 ##  Do not edit  ##
 accounting_group = $ENV(CONDOR_GROUP)
 ###################
 
 queue
+```
+
+Besides the job information, the only difference here is that we have requested a 30 CPU slot for this job. Note that it is important the the request_cpus value matches any CPU request options in the submitted job. After the job starts and the HTCondor monitoring system refreshes we can now see this activity with `condor_status`:
+
+```
+Name               OpSys      Arch   State     Activity LoadAv Mem     ActvtyTime
+
+slot1@aerilon.ddps LINUX      X86_64 Unclaimed Idle      0.000 257641  0+00:19:50
+slot1_1@aerilon.dd LINUX      X86_64 Claimed   Busy     25.830  128  0+00:03:47
+slot1@pegasus.ddps LINUX      X86_64 Unclaimed Idle      0.000 257769  0+00:14:55
+                     Machines Owner Claimed Unclaimed Matched Preempting
+
+        X86_64/LINUX        3     0       1         2       0          0
+
+               Total        3     0       1         2       0          0
+```
+
+Note that a partition, slot1_1 was split from slot1 (aerilon) and that the load average (~26) is approximately equal to the 30 CPUs we requested. This job took ~11 minutes (wall time) and checked out 30 CPUs, so 11 * 30 / 60 = 5.5 CPU hours. Viewed with `condor_userprio -usage`:
+
+```
+Last Priority Update:  3/3  23:36
+Group                     Res   Total Usage       Usage             Last
+  User Name              In Use (wghted-hrs)    Start Time       Usage Time
+------------------------ ------ ------------ ---------------- ----------------
+group_jcarrington             0         5.53  3/03/2016 23:00  3/03/2016 23:26
+  nfahlgren@ddpsc.org         0         5.53  3/03/2016 23:00  3/03/2016 23:26
+------------------------ ------ ------------ ---------------- ----------------
+Number of users: 1            0         5.53                   3/02/2016 23:37
 ```
 
