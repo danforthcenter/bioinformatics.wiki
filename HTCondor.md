@@ -52,7 +52,7 @@ slot1@thanatos.ddp LINUX      X86_64 Unclaimed Idle      2.000 499558  6+20:46:2
                Total       17     0      12         5       0          0
 ```
 
-# Status of the HTCondor queue
+### Status of the HTCondor queue
 
 `condor_q`
 
@@ -64,4 +64,50 @@ ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
 30.0   nfahlgren       3/3  22:43   0+00:00:02 R  0   3.2  samtools view -b -
 
 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
+```
+
+### HTCondor system usage by group/user
+
+`condor_userprio`
+
+In the example below, user nfahlgren from group jcarrington has used 0.02 CPU hours of computing time.
+
+```
+Last Priority Update:  3/3  23:00
+Group                     Config     Use    Effective   Priority   Res   Total Usage  Time Since Requested
+  User Name                Quota   Surplus   Priority    Factor   In Use (wghted-hrs) Last Usage Resources
+------------------------ --------- ------- ------------ --------- ------ ------------ ---------- ----------
+group_jcarrington             0.30 ByQuota                1000.00      0         0.02      <now>          1
+  nfahlgren@ddpsc.org                            500.24   1000.00      0         0.02      <now>
+------------------------ --------- ------- ------------ --------- ------ ------------ ---------- ----------
+Number of users: 1                 ByQuota                             0         0.02    1+00:00
+```
+
+`condor_userprio` shows a limited amount of history by default. If you want to summarize your user and group usage over a longer period, use `condor_userprio -usage -activefrom <month> <day> <year>`.
+
+## Running jobs on HTCondor
+### Submitting jobs to htcondor
+Instead of typing your command into the command line, you need to write a job description file to submit the job to HTCondor. The basic job description file is fairly simple. Imagine you want to run a simple job that will use a single CPU, your job description file would look something like this:
+
+```
+####################
+#
+# Example Vanilla Universe Job
+# Simple HTCondor submit description file
+#
+####################
+
+universe         = vanilla
+getenv           = true
+executable       = /shares/bioinfo/bin/samtools
+arguments        = view -b -o alignment.bam alignment.sam
+log              = sam2bam.log
+output           = sam2bam.out
+error            = sam2bam.error
+
+##  Do not edit  ##
+accounting_group = $ENV(CONDOR_GROUP)
+###################
+
+queue
 ```
