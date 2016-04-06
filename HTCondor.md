@@ -16,4 +16,8 @@ Slots. HTCondor matches jobs to resource "slots." For the Bioinformatics cluster
 * **Accounting group**. The system usage activity of each user is logged but accounting is done at the group level. This is managed using the CONDOR_GROUP environmental variable. If this value is not set for you, please let the Bioinformatics core facility know. If you belong to more than one group, make sure your active group is set to the group you want to log the activity for.
 
 # Using HTCondor
-Note that for the purposes of testing HTCondor, everything is done from apollo. Later we will introduce compute nodes where people will log in, from apollo, to do work that does not involve HTCondor (e.g. software development/debugging, small file operations, etc.).
+Currently all HTCondor transactions can be done from apollo. For work that needs to be done outside of the queue (e.g. software development/debugging, small file operations, interactive jobs, etc.), please use the jupyter server via shell or web access.
+
+## Basic commands
+### View the current status of the Bioinformatics cluster
+`condor_status`
