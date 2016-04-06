@@ -172,3 +172,5 @@ group_jcarrington             0         5.53  3/03/2016 23:00  3/03/2016 23:26
 Number of users: 1            0         5.53                   3/02/2016 23:37
 ```
 
+To view a history of jobs you have submitted use `condor_history <username>`.
+
