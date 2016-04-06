@@ -174,3 +174,15 @@ Number of users: 1            0         5.53                   3/02/2016 23:37
 
 To view a history of jobs you have submitted use `condor_history <username>`.
 
+### Other job description file configuration options
+
+* notification = <Always | Complete | Error | Never>
+  * Default = Never
+* notify_user =  <email-address>
+  * Default = <username>@danforthcenter.org
+* request_memory = <quantity><units>
+  * Quantity is the numeric amount of memory your job will maximally use
+  * Units can optionally be appended to quantity. The default units are M/MB (megabytes). Other units are K/KB (kilobytes), G/GB (gigabytes), or T/TB (terabytes). Example: request_memory = 1G
+* request_disk   = <quantity><units>
+  * The same syntax as request_memory
+  * The Danforth Center system uses an NFS shared filesystem, so requesting disk may not generally be necessary. Requesting disk is recommended if you are configuring jobs to use scratch space (see below).
