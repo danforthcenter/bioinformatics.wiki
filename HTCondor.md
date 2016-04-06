@@ -20,8 +20,11 @@ Currently all HTCondor transactions can be done from apollo. For work that needs
 
 ## Basic commands
 ### View the current status of the Bioinformatics cluster
+
 `condor_status`
+
 In the example output below we can see that there are five servers currently configured to run jobs. Servers that are completely idle appear as one slot. Servers running one or more jobs will show up as divided into multiple slots, one per job and the remaining idle resources.
+
 ```
 Name               OpSys      Arch   State     Activity LoadAv Mem     ActvtyTime
 
