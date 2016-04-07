@@ -186,3 +186,104 @@ To view a history of jobs you have submitted use `condor_history <username>`.
 * `request_disk   = <quantity><units>`
   * The same syntax as request_memory
   * The Danforth Center system uses an NFS shared filesystem, so requesting disk may not generally be necessary. Requesting disk is recommended if you are configuring jobs to use scratch space (see below).
+
+### Job control
+
+If you need to remove a job from the queue, find the job ID with condor_q:
+
+```
+-- Schedd: apollo.ddpsc.org : <10.5.1.11:15151?...
+ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
+30.0   nfahlgren       3/3  22:43   0+00:00:02 R  0   3.2  samtools view -b -
+
+1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
+```
+
+Then remove the job:
+
+`condor_rm 30`
+
+This will remove all jobs under the ID 30, including jobs submitted from the same job file (e.g. 30.0, 30.1, etc.). If you need to remove a specific job, use the float value instead.
+
+Or remove all jobs associated with your username:
+
+`condor_rm <username>`
+
+### Running a condor job that uses the scratch space
+
+This can be useful for IO-constrained jobs or jobs that behave poorly on NFS (e.g. HISAT2). Because the Danforth Center system uses NFS, transfer of files is not done by default. To active the transfer of input files, output files, or both, additional job file configuration is needed:
+
+```
+####################
+#
+# Example Vanilla Universe Job :: Using SCRATCH space
+# ** Executable is NOT copied over **
+# Multi-CPU HTCondor submit description file
+#
+####################
+
+universe         = vanilla
+getenv           = true
+executable       = /shares/bioinfo/bin/hisat2
+arguments        = -q -x genome.fa -U singleEnd.fastq -S output.sam --rna-strandness R -p 20
+log              = hisat2.groupID.log
+output           = hisat2.groupID.out
+error            = hisat2.groupID.error
+request_cpus     = 20
+transfer_executable = False
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = <path to singleEnd.fastq if not in current dir>
+# HTCondor will copy any input files listed here (comma-separated)
+# HTCondor will transfer all output files since none are listed specifically
+
+##  Do not edit  ##
+accounting_group = $ENV(CONDOR_GROUP)
+###################
+
+queue
+```
+
+### Running multiple jobs of the same type with a single job file
+
+The example below will run four cufflinks jobs, substituting the value of `group` in every time `queue` is called.
+
+```
+####################
+#
+# Example Vanilla Universe Job :: 
+# This launches multiple jobs, using the 'group' variable info to find 
+# and create the required files [this example would queue up 4 jobs]
+# Multi-CPU HTCondor submit description file
+#
+####################
+
+universe         = vanilla
+getenv           = true
+executable       = /shares/bioinfo/bin/cufflinks
+arguments        = -o output/$(group) --GTF-guide file.gtf -p 15 --library-type fr-firststrand -u -L $(group) $(group)_RNAseq.bam
+log              = $(group).cufflinks.log
+output           = $(group).cufflinks.out
+error            = $(group).cufflinks.error
+request_cpus     = 15
+
+##  Do not edit  ##
+accounting_group = $ENV(CONDOR_GROUP)
+###################
+
+group = controls_1
+queue 1
+
+group = controls_2
+queue 1
+
+group = controls_3
+queue 1
+
+group = controls_4
+queue 1
+```
+
+### Submitting jobs to the java universe
+
+If you are running a java application you must specify `universe = java` instead of `universe = vanilla` in your job file. Additionally, java universe jobs have a special configuration setting `jar_files = <path to jar file>/name.jar`. You must also keep the `executable = <path to executable>` option set, because it is required, but it is not used by java universe jobs. 
