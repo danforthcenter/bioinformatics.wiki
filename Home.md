@@ -4,4 +4,5 @@ This wiki provides user documentation to using the Bioinformatics infrastructure
 
 ## Table of contents
 * [Cluster Overview](https://github.com/danforthcenter/bioinformatics/wiki/Cluster-overview)
-* [HTCondor user's guide](https://github.com/danforthcenter/bioinformatics/wiki/HTCondor)
+* [HTCondor User's Guide](https://github.com/danforthcenter/bioinformatics/wiki/HTCondor)
+* [Bioinformatics Software](https://github.com/danforthcenter/bioinformatics/wiki/Bioinformatics-software)
