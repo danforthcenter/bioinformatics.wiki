@@ -1,0 +1,3 @@
+This page lists a table of contents for all of the software packages installed on the Danforth Center Bioinformatics infrastructure. Each software package will link to a separate page that provides information about the package, recommendations on job configuration, an example HTCondor job file (where applicable), etc.
+
+# Package list:
