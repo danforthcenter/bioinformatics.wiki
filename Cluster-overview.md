@@ -4,20 +4,20 @@ A detailed view of the current and historical Danforth Center Bioinformatics inf
 
 # Server summary
 
-| Server   | CPUs | Threads | RAM (GB) | Scratch (GB) | Services                            |
-| -------- | ---- | ------- | -------- | ------------ | ----------------------------------- |
-| apollo   | 4    | 4       | 4        | 0            | sshd, globus, condor_schedd         |
-| basestar | 4    | 4       | 4        | 218          | condor_collector, condor_negotiator |
-| aerilon  | 40   | 80      | 256      | 1024         | condor_startd                       |
-| pallas   | 56   | 112     | 512      | 318          | condor_startd                       |
-| pegasus  | 40   | 80      | 256      | 1024         | condor_startd                       |
-| scorpia  | 40   | 80      | 256      | 0            | sshd                                |
-| tauron   | 40   | 80      | 256      | 1024         | condor_startd                       |
-| thanatos | 56   | 112     | 512      | 318          | condor_startd                       |
-| virgon   | 40   | 80      | 256      | 0            | sshd                                |
-| chronos  | 4    | 4       | 4        | 0            | crond, rsync, wget, curl            |
-| jupyter  | 8    | 8       | 16       | 0            | sshd, jupyter                       |
-| adama    | 8    | 8       | 16       | 0            | nfs                                 |
-| roslin   | 8    | 8       | 16       | 0            | nfs                                 |
-| dradis   | 1    | 1       | 2        | 0            | ldap                                |
-| tyrol    | 2    | 2       | 2        | 0            | httpd                               |
+| Server   | CPUs | Threads | RAM (GB) | Scratch (GB) | Function                                  |
+| -------- | ---- | ------- | -------- | ------------ | ----------------------------------------- |
+| apollo   | 4    | 4       | 4        | 0            | Login, HTCondor job scheduler, Globus FTP |
+| basestar | 4    | 4       | 4        | 218          | HTCondor central manager                  |
+| aerilon  | 40   | 80      | 256      | 1024         | HTCondor job execution                    |
+| pallas   | 56   | 112     | 512      | 318          | HTCondor job execution                    |
+| pegasus  | 40   | 80      | 256      | 1024         | HTCondor job execution                    |
+| tauron   | 40   | 80      | 256      | 1024         | HTCondor job execution                    |
+| thanatos | 56   | 112     | 512      | 318          | HTCondor job execution                    |
+| scorpia  | 40   | 80      | 256      | 0            | Ad hoc jobs                               |
+| virgon   | 40   | 80      | 256      | 0            | Ad hoc jobs                               |
+| chronos  | 4    | 4       | 4        | 0            | Cron scheduler, File transfers            |
+| jupyter  | 8    | 8       | 16       | 0            | Small interactive jobs, Jupyter notebook  |
+| adama    | 8    | 8       | 16       | 0            | File server (NFS)                         |
+| roslin   | 8    | 8       | 16       | 0            | File server (NFS)                         |
+| dradis   | 1    | 1       | 2        | 0            | User authentication (LDAP)                |
+| tyrol    | 2    | 2       | 2        | 0            | Web server                                |
