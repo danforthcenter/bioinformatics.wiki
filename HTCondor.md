@@ -66,27 +66,8 @@ ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
 ```
 
-### HTCondor system usage by group/user
-
-`condor_userprio`
-
-In the example below, user nfahlgren from group jcarrington has used 0.02 CPU hours of computing time.
-
-```
-Last Priority Update:  3/3  23:00
-Group                     Config     Use    Effective   Priority   Res   Total Usage  Time Since Requested
-  User Name                Quota   Surplus   Priority    Factor   In Use (wghted-hrs) Last Usage Resources
------------------------- --------- ------- ------------ --------- ------ ------------ ---------- ----------
-group_jcarrington             0.30 ByQuota                1000.00      0         0.02      <now>          1
-  nfahlgren@ddpsc.org                            500.24   1000.00      0         0.02      <now>
------------------------- --------- ------- ------------ --------- ------ ------------ ---------- ----------
-Number of users: 1                 ByQuota                             0         0.02    1+00:00
-```
-
-`condor_userprio` shows a limited amount of history by default. If you want to summarize your user and group usage over a longer period, use `condor_userprio -usage -activefrom <month> <day> <year>`.
-
 ### Analyzing jobs that are on Hold
-If upon submitting your job the status listed on `condor_q` is "H" then your job is on hold. There are a number of reasons why this could be and using `condor_q -analyze [jobID]` will give you more details. Some examples include:
+If upon submitting your job the status listed on `condor_q` is "H" then your job is on hold. There are a number of reasons why this could be and using `condor_q -analyze [jobID]` will give you more details. In the first and third examples, the job was killed (`condor_rm [jobID]`) and the settings adjusted. Some examples include:
 
 * **Missing/error with executable or other input file**
 ```
@@ -153,7 +134,24 @@ Suggestions:
 ```
 
 
+### HTCondor system usage by group/user
 
+`condor_userprio`
+
+In the example below, user nfahlgren from group jcarrington has used 0.02 CPU hours of computing time.
+
+```
+Last Priority Update:  3/3  23:00
+Group                     Config     Use    Effective   Priority   Res   Total Usage  Time Since Requested
+  User Name                Quota   Surplus   Priority    Factor   In Use (wghted-hrs) Last Usage Resources
+------------------------ --------- ------- ------------ --------- ------ ------------ ---------- ----------
+group_jcarrington             0.30 ByQuota                1000.00      0         0.02      <now>          1
+  nfahlgren@ddpsc.org                            500.24   1000.00      0         0.02      <now>
+------------------------ --------- ------- ------------ --------- ------ ------------ ---------- ----------
+Number of users: 1                 ByQuota                             0         0.02    1+00:00
+```
+
+`condor_userprio` shows a limited amount of history by default. If you want to summarize your user and group usage over a longer period, use `condor_userprio -usage -activefrom <month> <day> <year>`.
 
 
 ## Running jobs on HTCondor
