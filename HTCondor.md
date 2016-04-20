@@ -88,10 +88,10 @@ Number of users: 1                 ByQuota                             0        
 ### Analyzing jobs that are on Hold
 If upon submitting your job the status listed on `condor_q` is "H" then your job is on hold. There are a number of reasons why this could be and using `condor_q -analyze [jobID]` will give you more details. Some examples include:
 * **Missing/error with executable or other input file** Example output from `condor_q -analyze [jobID]`
-`[JobID]:  Request is held.
-Hold reason: Error from slot1@pallas.ddpsc.org: Failed to execute '/script.pl' with arguments Single_Astral/ Solanum,Olea: (errno=13: 'Permission denied')`
+`[JobID]:  Request is held.`
+`Hold reason: Error from slot1@pallas.ddpsc.org: Failed to execute '/script.pl' with arguments Single_Astral/ Solanum,Olea: (errno=13: 'Permission denied')`
 * **Requested resources currently unavailable** Example output from `condor_q -analyze [jobID]`
-`[jobID]:  Run analysis summary.  Of 34 machines,
+`[jobID]:  Run analysis summary.  Of 34 machines,`
      24 are rejected by your job's requirements
       0 reject your job because of their own requirements
       0 match and are already running your jobs
