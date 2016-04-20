@@ -66,8 +66,8 @@ ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
 1 jobs; 0 completed, 0 removed, 0 idle, 1 running, 0 held, 0 suspended
 ```
 
-### Analyzing jobs that are on Hold
-If upon submitting your job the status listed on `condor_q` is "H" then your job is on hold. There are a number of reasons why this could be and using `condor_q -analyze [jobID]` will give you more details. In the first and third examples, the job was killed (`condor_rm [jobID]`) and the settings adjusted. Some examples include:
+### Analyzing jobs that are on Hold or Idle
+If upon submitting your job the status listed on `condor_q` is "H" or "I" then your job is not running. There are a number of reasons why this could be and using `condor_q -analyze [jobID]` will give you more details. In the first and third examples, the job was killed (`condor_rm [jobID]`) and the settings adjusted. Some examples include:
 
 * **Missing/error with executable or other input file**
 ```
@@ -75,7 +75,7 @@ If upon submitting your job the status listed on `condor_q` is "H" then your job
 Hold reason: Error from slot1@pallas.ddpsc.org: Failed to execute '/script.pl' with arguments Single_Astral/ Solanum,Olea: (errno=13: 'Permission denied')
 ```
 
-* **Requested resources currently unavailable** This job ended up being the next to run in the queue.
+* **Requested resources currently unavailable** This job was listed as "I" and ended up being the next to run in the queue.
 ```
 [jobID]:  Run analysis summary.  Of 34 machines,
      24 are rejected by your job's requirements
@@ -104,7 +104,7 @@ Suggestions:
                                       34
 ```
 
-* **Requested resources totally unavailable** In this instance, Condor offered a suggestion so that the job would run
+* **Requested resources totally unavailable** This job was in "H" due to lack of resources; Condor offered a suggestion so that the job would run
 ```
 [jobID]:  Run analysis summary.  Of 27 machines,
      27 are rejected by your job's requirements
