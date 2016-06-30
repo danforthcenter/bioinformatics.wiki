@@ -4,3 +4,4 @@ This page lists a table of contents for all of the software packages installed o
 * [ALLPATHS-LG](https://github.com/danforthcenter/bioinformatics/wiki/ALLPATHS-LG)
 * [BOWTIE2](https://github.com/danforthcenter/bioinformatics/wiki/bowtie2-:-with-transfer)
 * [TRINITY](https://github.com/danforthcenter/bioinformatics/wiki/Trinity:-with-transfer)
+* [FASTQ-DUMP](https://github.com/danforthcenter/bioinformatics/wiki/FASTQ-DUMP)
